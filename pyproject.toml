@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fawuwebdatecatch"
+version = "0.1.0"
+description = "本地 Docker 站点监控与飞书推送服务"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "apscheduler>=3.10.4,<4",
+  "beautifulsoup4>=4.12.3,<5",
+  "dateparser>=1.2.0,<2",
+  "fastapi>=0.115.0,<1",
+  "httpx>=0.27.0,<1",
+  "openpyxl>=3.1.2,<4",
+  "playwright>=1.52.0,<2",
+  "pydantic-settings>=2.8.0,<3",
+  "python-dateutil>=2.9.0,<3",
+  "python-multipart>=0.0.9,<1",
+  "uvicorn>=0.34.0,<1"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0,<9",
+  "pytest-asyncio>=0.25.0,<1"
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

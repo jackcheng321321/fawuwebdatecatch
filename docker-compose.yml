@@ -1,0 +1,17 @@
+services:
+  fawuwebdatecatch:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ${FAWU_IMAGE:-fawuwebdatecatch:latest}
+    container_name: fawuwebdatecatch
+    ports:
+      - "3010:3010"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./storage:/app/storage
+      - ./artifacts:/app/artifacts
+    restart: unless-stopped
