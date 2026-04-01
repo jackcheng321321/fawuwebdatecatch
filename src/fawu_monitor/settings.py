@@ -6,8 +6,10 @@ from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
-def _repo_root() -> Path:
-    return Path(__file__).resolve().parents[2]
+def _base_dir() -> Path:
+    # Relative paths should follow the process working directory.
+    # In local development this is the project root, and in Docker it is /app.
+    return Path.cwd().resolve()
 
 
 class Settings(BaseSettings):
@@ -63,7 +65,7 @@ class Settings(BaseSettings):
         path = Path(value)
         if path.is_absolute():
             return path
-        return (_repo_root() / path).resolve()
+        return (_base_dir() / path).resolve()
 
     def ensure_directories(self) -> None:
         self.data_dir.mkdir(parents=True, exist_ok=True)

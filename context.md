@@ -52,3 +52,14 @@
 - 具体改了哪些文件的哪些模块的代码：
 - `data/site_configs.template.xlsx`：重新生成模板文件，修复中文表头和示例数据乱码问题。
 - `data/site_configs.xlsx`：重新生成本地实际配置文件，修复中文表头和示例数据乱码问题。
+
+2026-04-01 20:26:24 +08:00
+- 具体修改的原因和目标：排查基于 GHCR 镜像执行 `docker compose pull` 失败的问题，定位到本地 `.env` 中 `FAWU_IMAGE` 变量写成了重复赋值格式，导致 Compose 将整个 `FAWU_IMAGE=ghcr.io/...` 当成镜像名解析，从而触发 `invalid reference format`。
+- 具体改了哪些文件的哪些模块的代码：
+- `.env`：修正 `FAWU_IMAGE` 配置值，改为合法镜像地址 `ghcr.io/jackcheng321321/fawuwebdatecatch:latest`。
+
+2026-04-01 20:43:24 +08:00
+- 具体修改的原因和目标：修复 Docker 镜像环境下服务错误读取 `/usr/local/lib/python3.12/data/site_configs.xlsx` 的问题，根因是相对路径使用了包安装目录作为基准，导致容器没有读取挂载到 `/app/data` 的真实站点配置，从而单站点调试和配置预览都落到了镜像内的默认模板文件。
+- 具体改了哪些文件的哪些模块的代码：
+- `src/fawu_monitor/settings.py`：将相对路径解析基准从模块文件所在目录改为进程当前工作目录，保证本地开发和 Docker 容器都按实际启动目录解析 `data`、`logs`、`storage`、`artifacts` 等路径。
+- `tests/test_settings.py`：新增相对路径解析回归测试，校验 `Settings` 在不同工作目录下会正确解析到当前项目目录而不是包安装目录。
